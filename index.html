@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario con Validación jQuery</title>
+    <!-- Importamos Bootstrap para que se vea bien -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .container { max-width: 500px; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        /* Estilos para los mensajes de error */
+        .error { color: #dc3545; font-size: 0.875em; margin-top: 5px; }
+        input.error { border-color: #dc3545; }
+        input.valid { border-color: #198754; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="mb-4 text-center">Registro de Usuario</h2>
+    
+    <form id="registroForm">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre Completo</label>
+            <input type="text" class="form-control" id="nombre" name="nombre">
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Correo Electrónico</label>
+            <input type="email" class="form-control" id="email" name="email">
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password">
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmar_password" class="form-label">Confirmar Contraseña</label>
+            <input type="password" class="form-control" id="confirmar_password" name="confirmar_password">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Enviar Registro</button>
+    </form>
+</div>
+
+<!-- Scripts: jQuery, jQuery Validate y Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        // Configuración de la validación
+        $("#registroForm").validate({
+            // Reglas de validación
+            rules: {
+                nombre: {
+                    required: true,
+                    minlength: 3
+                },
+                email: {
+                    required: true,
+                    email: true
+                },
+                password: {
+                    required: true,
+                    minlength: 6
+                },
+                confirmar_password: {
+                    required: true,
+                    equalTo: "#password"
+                }
+            },
+            // Mensajes personalizados
+            messages: {
+                nombre: {
+                    required: "Por favor, ingresa tu nombre",
+                    minlength: "Tu nombre debe tener al menos 3 caracteres"
+                },
+                email: {
+                    required: "Necesitamos tu correo para contactarte",
+                    email: "El formato del correo no es válido"
+                },
+                password: {
+                    required: "La contraseña es obligatoria",
+                    minlength: "Debe tener al menos 6 caracteres"
+                },
+                confirmar_password: {
+                    required: "Repite la contraseña",
+                    equalTo: "Las contraseñas no coinciden"
+                }
+            },
+            // Qué hacer cuando el formulario es válido
+            submitHandler: function(form) {
+                alert("¡Formulario validado correctamente! Enviando datos...");
+                form.submit();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
